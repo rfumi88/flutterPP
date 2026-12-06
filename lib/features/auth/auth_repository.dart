@@ -83,4 +83,5 @@ class AuthRepository {
     _token = null;
     _role = null;
   }
+  
 }

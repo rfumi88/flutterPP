@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../auth/cubit/auth_cubit.dart';
+import '../../auth/pages/login_page.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/profile_state.dart';
 
@@ -27,8 +28,21 @@ class ProfilePage extends StatelessWidget {
             ),
             TextButton(
               onPressed: () {
+                final authCubit = context.read<AuthCubit>();
+
+                // Закрываем диалог
                 Navigator.pop(dialogContext);
-                context.read<AuthCubit>().logout();
+
+                // Очищаем данные авторизации
+                authCubit.logout();
+
+                // Переходим на страницу входа
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(
+                    builder: (_) => const LoginPage(),
+                  ),
+                  (route) => false,
+                );
               },
               child: const Text(
                 'Выйти',

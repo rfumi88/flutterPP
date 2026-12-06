@@ -92,4 +92,6 @@ class AuthCubit extends Cubit<AuthState> {
     _repository.logout();
     emit(const AuthState());
   }
+
+  
 }
